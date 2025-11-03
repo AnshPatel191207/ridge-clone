@@ -1,0 +1,483 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #000;
+}
+
+/* === Ridge Top Bar === */
+.topbar {
+  background-color: #000;
+  color: #fff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-align: center;
+  overflow: hidden;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* The sliding container */
+.topbar-slider {
+  display: flex;
+  flex-direction: column;
+  animation: scrollText 8s infinite;
+}
+
+/* Each message */
+.topbar-text {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Keyframes for vertical slide */
+@keyframes scrollText {
+  0%,20% { transform: translateY(0); }
+  25%,45% { transform: translateY(-40px); }
+  50%,70% { transform: translateY(-80px); }
+  75%,95% { transform: translateY(-40px); }
+  100% { transform: translateY(0); }
+}
+
+/* Make it responsive */
+@media (max-width: 600px) {
+  .topbar {
+    font-size: 0.7rem;
+    height: 36px;
+  }
+  .topbar-text {
+    height: 36px;
+  }
+}
+
+/* Navbar */
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  padding: 10px 30px;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #000;
+}
+
+.nav-links .sale {
+  color: red;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.icon {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.hero-text {
+  max-width: 50%;
+}
+
+.hero-text .small {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 55px;
+}
+
+.hero-image img {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-image img {
+    width: 100%;
+  }
+}
+
+/* ===== Layout ===== */
+.container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  width: 300px;
+  min-height: 100vh;
+  border-right: 1px solid #e0e0e0;
+  padding: 3rem 3.5rem;
+  background: #fff;
+  line-height: 30px;
+}
+
+.sidebar-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.sidebar-menu {
+  list-style: none;
+  margin-bottom: 1.2rem;
+}
+
+.sidebar-menu li {
+  margin-bottom: 0.6rem;
+}
+
+.sidebar-menu a {
+  text-decoration: none;
+  color: #333;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+/* ===== Content Section ===== */
+.content {
+  flex: 1;
+  padding: 2rem;
+}
+
+/* ===== Product Grid ===== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* ===== Card ===== */
+.card {
+  position: relative;
+  background: #fff;
+  overflow: hidden;
+  text-align: left;
+  transition: box-shadow 0.3s ease;
+}
+
+.card img {
+  width: 100%;
+  display: block;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #827E6A;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.3rem 0.6rem;
+  letter-spacing: 0.05em;
+}
+
+.card h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #555;
+  margin: 0.8rem 1rem 0 1rem;
+}
+
+.product-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.2rem 1rem;
+}
+
+.product-desc {
+  font-size: 0.9rem;
+  color: #777;
+  margin: 0.2rem 1rem;
+}
+
+.price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0.8rem 1rem 1rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    position: relative;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+  }
+}
+
+/* === DESIGNED FOR EVERYDAY === */
+.everyday-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #111;
+  color: #fff;
+  padding: 80px 5%;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.everyday-left {
+  flex: 1 1 50%;
+  padding-right: 40px;
+}
+
+.everyday-left h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.everyday-left p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.everyday-right {
+  flex: 1 1 40%;
+  display: flex;
+  align-items: center;
+}
+
+.everyday-right ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.everyday-right li {
+  border-bottom: 1px solid #444;
+  padding: 12px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 2;
+}
+
+/* === Responsive Design === */
+@media (max-width: 900px) {
+  .everyday-section {
+    flex-direction: column;
+    padding: 60px 8%;
+    text-align: center;
+  }
+
+  .everyday-left {
+    padding-right: 0;
+    margin-bottom: 30px;
+  }
+
+  .everyday-right ul li {
+    text-align: center;
+  }
+}
+
+/* === Ridge Footer === */
+.ridge-footer {
+  background-color: #fff;
+  color: #000;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  border-top: 1px solid #ddd;
+  padding: 60px 10% 40px;
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+/* Column Titles */
+.footer-col h4 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 18px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #111;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+/* JOIN RIDGE COLUMN */
+.join p {
+  font-size: 0.9rem;
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.subscribe-form {
+  display: flex;
+  border: 1px solid #000;
+  margin-bottom: 25px;
+}
+
+.subscribe-form input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.subscribe-form button {
+  background: #000;
+  color: #fff;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0 20px;
+  cursor: pointer;
+}
+
+/* Social Icons */
+.social-icons {
+  margin-bottom: 20px;
+}
+
+.social-icons a {
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: #000;
+  text-decoration: none;
+  margin-right: 15px;
+  transition: color 0.3s ease;
+}
+
+/* Country Selector */
+.country-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.country-select img {
+  width: 24px;
+  height: auto;
+  border: 1px solid #ccc;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  border-top: 1px solid #ddd;
+  padding-top: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.footer-bottom a {
+  text-decoration: none;
+  color: #0073e6;
+  font-size: 0.85rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ridge-footer {
+    padding: 40px 6%;
+  }
+  .footer-columns {
+    gap: 30px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
