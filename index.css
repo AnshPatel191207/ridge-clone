@@ -30,7 +30,8 @@ body {
 .topbar-slider {
   display: flex;
   flex-direction: column;
-  animation: scrollText 8s infinite;
+  animation: scrollText 8s infinite linear;
+  animation-delay: 1s;
 }
 
 /* Each message */
@@ -43,10 +44,10 @@ body {
 
 /* Keyframes for vertical slide */
 @keyframes scrollText {
-  0%,20% { transform: translateY(0); }
-  25%,45% { transform: translateY(-40px); }
-  50%,70% { transform: translateY(-80px); }
-  75%,95% { transform: translateY(-40px); }
+  0%,20% { transform: translateY(40px); }
+  25%,45% { transform: translateY(0px); }
+  50%,70% { transform: translateY(-40px); }
+  75%,95% { transform: translateY(-80px); }
   100% { transform: translateY(0); }
 }
 
